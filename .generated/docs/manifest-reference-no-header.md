@@ -611,7 +611,7 @@ observability-provisioning upload o11y resources
 | `name` | string | optional | Optional display name. |
 | `slos` | string | optional | Optional folder where SLOs can be found. If not set, SLOs will not be synced. |
 | `metric_rules` | string | optional | Optional folder where alerting and recording rules based on metrics can be found. If not set, metrics rules will not be synced. |
-| `alertmanager` | string | optional | Optional folder where alertmanager configuration (config.yml) and templates (*.tmpl) can be found. If not set, the alertmanager configuration will not be applied. |
+| `alertmanager` | string | optional | Optional folder where alertmanager configuration (config.yaml) and templates (*.tmpl) can be found. If not set, the alertmanager configuration will not be applied. |
 | `dashboards` | string | optional | Optional folder where grafana dashboards can be found. If not set, these dashboards will not be uploaded. |
 | `log_rules` | string | optional | Optional folder where alerting and recording rules based on logs can be found. If not set, log rules will not be synced. |
 | `manual_trigger` | boolean | optional | Task must be triggered manually (Concourse only). Default: `false`. |

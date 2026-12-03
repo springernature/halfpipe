@@ -9,7 +9,7 @@ type ObservabilityProvisioning struct {
 	SLOs string `json:"slos,omitempty" yaml:"slos,omitempty"`
 	// Optional folder where alerting and recording rules based on metrics can be found. If not set, metrics rules will not be synced.
 	MetricRules string `json:"metric_rules,omitempty" yaml:"metric_rules,omitempty"`
-	// Optional folder where alertmanager configuration (config.yml) and templates (*.tmpl) can be found. If not set, the alertmanager configuration will not be applied.
+	// Optional folder where alertmanager configuration (config.yaml) and templates (*.tmpl) can be found. If not set, the alertmanager configuration will not be applied.
 	AlertManager string `json:"alertmanager,omitempty" yaml:"alertmanager,omitempty"`
 	// Optional folder where grafana dashboards can be found. If not set, these dashboards will not be uploaded.
 	Dashboards string `json:"dashboards,omitempty" yaml:"dashboards,omitempty"`

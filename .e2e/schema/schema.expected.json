@@ -1122,7 +1122,7 @@
         },
         "alertmanager": {
           "type": "string",
-          "description": "Optional folder where alertmanager configuration (config.yml) and templates (*.tmpl) can be found. If not set, the alertmanager configuration will not be applied."
+          "description": "Optional folder where alertmanager configuration (config.yaml) and templates (*.tmpl) can be found. If not set, the alertmanager configuration will not be applied."
         },
         "dashboards": {
           "type": "string",
