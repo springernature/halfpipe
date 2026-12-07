@@ -125,7 +125,7 @@ jobs:
       id: opted-into-everything
       uses: docker://eu.gcr.io/halfpipe-io/engineering-enablement/o11ytool:v1
       with:
-        args: -c "cd .e2e/observability-provisioning; \provisioning --slos slos --metric-rules metric_rules --alertmanager alertmanager --dashboards dashboards"
+        args: -c "cd .e2e/observability-provisioning; \provisioning --slos slos --metric-rules metric_rules --log-rules log_rules --alertmanager alertmanager --dashboards dashboards"
         entrypoint: /bin/sh
       env:
         CI: "true"

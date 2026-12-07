@@ -15,6 +15,7 @@ tasks:
   metric_rules: metric_rules
   alertmanager: alertmanager
   dashboards: dashboards
+  log_rules: log_rules
 - type: observability-provisioning
   name: "only opted into slos"
   slos: slos
