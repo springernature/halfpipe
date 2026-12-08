@@ -678,6 +678,7 @@ subsequent tasks will not run.
 | `script` | string | required | Path to the script to execute, relative to the manifest. Prefix with \ to run a system command e.g. \make. |
 | `docker` | [docker](#docker) | required | Docker configuration for the task to run in. |
 | `privileged` | boolean | optional | Run the task as root. Not recommended but sometimes necessary e.g. for docker-in-docker. Default: `false`. |
+| `gcp_wif` | boolean | optional | Authenticate the task to GCP with workload identity federation (Concourse only). The task runs as the pipeline's own principal, with no service account keys. Grant that principal roles in your GCP project; `halfpipe describe` prints it. Default: `false`. |
 | `vars` | [vars](#vars) | optional | Environment variables available to the script. |
 | `save_artifacts` | string[] | optional | Paths to files or directories to save for use in subsequent tasks. |
 | `restore_artifacts` | boolean | optional | Restore artifacts saved by previous tasks. Default: `false`. |

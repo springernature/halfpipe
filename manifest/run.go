@@ -31,6 +31,8 @@ type Run struct {
 	Docker Docker `json:"docker" yaml:"docker,omitempty" jsonschema:"required"`
 	// Run the task as root. Not recommended but sometimes necessary e.g. for docker-in-docker.
 	Privileged bool `json:"privileged,omitempty" yaml:"privileged,omitempty" jsonschema:"default=false"`
+	// Authenticate the task to GCP with workload identity federation (Concourse only). The task runs as the pipeline's own principal, with no service account keys. Grant that principal roles in your GCP project; `halfpipe describe` prints it.
+	GCPWIF bool `json:"gcp_wif,omitempty" yaml:"gcp_wif,omitempty" jsonschema:"default=false"`
 	// Environment variables available to the script.
 	Vars Vars `json:"vars,omitempty" yaml:"vars,omitempty" secretAllowed:"true"`
 	// Paths to files or directories to save for use in subsequent tasks.

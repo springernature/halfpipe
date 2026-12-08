@@ -1310,6 +1310,11 @@
           "description": "Run the task as root. Not recommended but sometimes necessary e.g. for docker-in-docker.",
           "default": false
         },
+        "gcp_wif": {
+          "type": "boolean",
+          "description": "Authenticate the task to GCP with workload identity federation (Concourse only). The task runs as the pipeline's own principal, with no service account keys. Grant that principal roles in your GCP project; `halfpipe describe` prints it.",
+          "default": false
+        },
         "vars": {
           "$ref": "#/$defs/Vars",
           "description": "Environment variables available to the script."

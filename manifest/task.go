@@ -26,6 +26,19 @@ func (tl TaskList) SavesArtifactsOnFailure() bool {
 	return slices.ContainsFunc(tl, func(t Task) bool { return t.SavesArtifactsOnFailure() })
 }
 
+func (tl TaskList) UsesGCPWIF() bool {
+	return len(tl.GCPWIFTasks()) > 0
+}
+
+func (tl TaskList) GCPWIFTasks() (tasks []Run) {
+	for _, t := range tl.Flatten() {
+		if r, ok := t.(Run); ok && r.GCPWIF {
+			tasks = append(tasks, r)
+		}
+	}
+	return tasks
+}
+
 func (tl TaskList) UsesDockerPushWithCache() bool {
 	return slices.ContainsFunc(tl.Flatten(), func(t Task) bool {
 		if d, ok := t.(DockerPush); ok {

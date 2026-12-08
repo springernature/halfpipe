@@ -82,7 +82,12 @@ func outputLintResults(lintResults linters.LintResults) {
 func renderResponse(r halfpipe.Response, man manifest.Manifest, filePath string) {
 	outputLintResults(r.LintResults)
 
-	outputYaml := fmt.Sprintf("# Generated using halfpipe cli version %s from file %s for team %s\n%s", config.Version, filepath.Join(r.Project.BasePath, r.Project.HalfpipeFilePath), man.Team, r.ConfigYaml)
+	header := fmt.Sprintf("# Generated using halfpipe cli version %s from file %s for team %s\n", config.Version, filepath.Join(r.Project.BasePath, r.Project.HalfpipeFilePath), man.Team)
+	if r.Platform.IsConcourse() && r.Manifest.Tasks.UsesGCPWIF() {
+		// r.Manifest is the rendered manifest, so its pipeline name includes the branch suffix.
+		header += fmt.Sprintf("# GCP workload identity principal: %s\n", config.GCPWIFConcoursePrincipal(r.Manifest.Team, r.Manifest.PipelineName()))
+	}
+	outputYaml := header + r.ConfigYaml
 
 	if filePath == "" {
 		fmt.Println(outputYaml)

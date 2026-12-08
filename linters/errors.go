@@ -68,6 +68,9 @@ var (
 	ErrUnsupportedGitPrivateKey          = newError("git private_key is not supported in GitHub Actions")
 	ErrUnsupportedGitUri                 = newError("git uri is not supported in GitHub Actions")
 	ErrUnsupportedPipelineTrigger        = newError("pipeline triggers are not supported in GitHub Actions")
+	ErrUnsupportedGCPWIF                 = newError("gcp_wif is not supported in GitHub Actions")
+
+	ErrGCPWIFTokenLifetime = newError("gcp_wif tokens are valid for at most 24h. GCP authentication will fail if the task runs longer")
 
 	ErrInvalidBuilder = newError("must be an official paketo builder in format 'paketobuildpacks/<builder>'. See <https://paketo.io/docs/reference/builders-reference/>.")
 

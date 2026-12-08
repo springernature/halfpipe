@@ -385,6 +385,9 @@ func (c Concourse) Render(man manifest.Manifest) (string, error) {
 
 func (c Concourse) RenderAtcConfig(man manifest.Manifest) (cfg atc.Config) {
 	cfg.VarSources = append(cfg.VarSources, c.shortLivedGCPTokenVarSource())
+	if man.Tasks.UsesGCPWIF() {
+		cfg.VarSources = append(cfg.VarSources, gcpWIFVarSource(man))
+	}
 
 	resourceTypes, resourceConfigs := c.resourceConfigs(man)
 	cfg.ResourceTypes = append(cfg.ResourceTypes, resourceTypes...)

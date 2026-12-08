@@ -132,3 +132,20 @@ func TestActionsLinter_PreventCircularTriggers(t *testing.T) {
 	errs := NewActionsLinter(emptyResolver).Lint(man).Issues
 	assertContainsError(t, errs, ErrDockerTriggerLoop)
 }
+
+func TestActionsLinter_UnsupportedGCPWIF(t *testing.T) {
+	man := manifest.Manifest{
+		Platform: "actions",
+		Tasks: manifest.TaskList{
+			manifest.Run{GCPWIF: true},
+			manifest.DeployCF{PrePromote: manifest.TaskList{manifest.Run{GCPWIF: true}}},
+		},
+	}
+
+	errs := NewActionsLinter(emptyResolver).Lint(man).Issues
+	assert.Len(t, errs, 2)
+	assertContainsError(t, errs, ErrUnsupportedGCPWIF)
+
+	man.Platform = "concourse"
+	assert.Empty(t, NewActionsLinter(emptyResolver).Lint(man).Issues)
+}

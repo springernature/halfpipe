@@ -2,6 +2,7 @@ package linters
 
 import (
 	"strings"
+	"time"
 
 	"github.com/spf13/afero"
 	"github.com/springernature/halfpipe/manifest"
@@ -40,6 +41,15 @@ func LintRunTask(run manifest.Run, fs afero.Afero, os string) (errs []error) {
 	}
 	if run.Docker.Password != "" && run.Docker.Username == "" {
 		errs = append(errs, NewErrMissingField("docker.username"))
+	}
+
+	if run.GCPWIF {
+		if _, ok := run.Vars["GCP_ID_TOKEN"]; ok {
+			errs = append(errs, NewErrInvalidField("vars", "GCP_ID_TOKEN is reserved when gcp_wif is enabled"))
+		}
+		if timeout, err := time.ParseDuration(run.Timeout); err == nil && timeout > 24*time.Hour {
+			errs = append(errs, ErrGCPWIFTokenLifetime.AsWarning())
+		}
 	}
 
 	return errs

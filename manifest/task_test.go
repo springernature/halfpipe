@@ -60,3 +60,16 @@ func TestFlatten(t *testing.T) {
 	})
 
 }
+
+func TestGCPWIFTasks(t *testing.T) {
+	assert.False(t, TaskList{Run{}, DockerPush{}}.UsesGCPWIF())
+
+	taskList := TaskList{
+		Run{Name: "plain"},
+		Parallel{Tasks: TaskList{Run{Name: "nested", GCPWIF: true}}},
+		DeployCF{PrePromote: TaskList{Run{Name: "pre-promote", GCPWIF: true}}},
+	}
+
+	assert.True(t, taskList.UsesGCPWIF())
+	assert.Equal(t, []Run{{Name: "nested", GCPWIF: true}, {Name: "pre-promote", GCPWIF: true}}, taskList.GCPWIFTasks())
+}

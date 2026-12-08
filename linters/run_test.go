@@ -182,3 +182,26 @@ func TestShouldSkipExecutableTestAndProduceWarningIfRunningOnWindows(t *testing.
 	errs := LintRunTask(task, fs, "windows")
 	assertContainsError(t, errs, ErrWindowsScriptMustBeExecutable.WithFile("build.sh"))
 }
+
+func TestRunTaskGCPWIF(t *testing.T) {
+	fs := afero.Afero{Fs: afero.NewMemMapFs()}
+
+	t.Run("reserved GCP_ID_TOKEN var", func(t *testing.T) {
+		task := manifest.Run{GCPWIF: true, Vars: manifest.Vars{"GCP_ID_TOKEN": "foo"}}
+		assertContainsError(t, LintRunTask(task, fs, ""), ErrInvalidField.WithValue("vars"))
+
+		task.GCPWIF = false
+		assertNotContainsError(t, LintRunTask(task, fs, ""), ErrInvalidField.WithValue("vars"))
+	})
+
+	t.Run("timeout longer than the token lifetime", func(t *testing.T) {
+		task := manifest.Run{GCPWIF: true, TaskBase: manifest.TaskBase{Timeout: "24h"}}
+		assertNotContainsError(t, LintRunTask(task, fs, ""), ErrGCPWIFTokenLifetime)
+
+		task.Timeout = "25h"
+		assertContainsError(t, LintRunTask(task, fs, ""), ErrGCPWIFTokenLifetime)
+
+		task.GCPWIF = false
+		assertNotContainsError(t, LintRunTask(task, fs, ""), ErrGCPWIFTokenLifetime)
+	})
+}

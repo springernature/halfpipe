@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../.generated/schema.json
+team: halfpipe-team
+pipeline: halfpipe-e2e-gcp-wif
+
+feature_toggles:
+- disable-automatic-notifications
+
+triggers:
+- type: git
+  branch: main
+  shallow: true
+  watched_paths:
+  - .e2e/gcp-wif
+
+tasks:
+- type: run
+  name: terraform plan
+  docker:
+    image: hashicorp/terraform:1.15.2
+  script: \terraform plan -input=false
+  gcp_wif: true
+  vars:
+    GOOGLE_CLOUD_PROJECT: my-project
+
+- type: parallel
+  tasks:
+  - type: run
+    name: long running with retries
+    docker:
+      image: eu.gcr.io/halfpipe-io/gcloud:latest
+    script: \gcloud storage ls
+    gcp_wif: true
+    timeout: 2h30m
+    retries: 2
+
+  - type: run
+    name: without gcp wif
+    docker:
+      image: alpine:test
+    script: \echo hello

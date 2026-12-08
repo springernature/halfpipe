@@ -48,6 +48,9 @@ func (c Concourse) runJob(task manifest.Run, man manifest.Manifest, basePath str
 
 	taskEnv := make(atc.TaskEnv)
 	maps.Copy(taskEnv, task.Vars)
+	if task.GCPWIF {
+		taskEnv[gcpWIFTokenEnv] = gcpWIFTokenParam()
+	}
 
 	var caches []atc.TaskCacheConfig
 	for _, dir := range config.CacheDirs {
@@ -147,6 +150,10 @@ func runScriptArgs(task manifest.Run, man manifest.Manifest, basePath string) []
 	if task.RestoreArtifacts {
 		out = append(out, "# Copying in artifacts from previous task")
 		out = append(out, fmt.Sprintf("cp -r %s/. %s\n", pathToArtifactsDir(gitDir, basePath, artifactsInDir), relativePathToRepoRoot(gitDir, basePath)))
+	}
+
+	if task.GCPWIF {
+		out = append(out, gcpWIFScript(man))
 	}
 
 	out = append(out,

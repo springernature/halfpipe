@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/spf13/cobra"
 	"github.com/springernature/halfpipe"
+	"github.com/springernature/halfpipe/config"
 	"github.com/springernature/halfpipe/manifest"
 	"gopkg.in/yaml.v2"
 	"os"
@@ -27,13 +28,19 @@ type Katee_App struct {
 	ManifestPath string `yaml:"manifest_path,omitempty"`
 	Filter       string `yaml:"filter,omitempty"`
 }
+type GCPWorkloadIdentity struct {
+	PipelinePrincipal string `yaml:"pipeline_principal,omitempty"`
+	TeamPrincipalSet  string `yaml:"team_principal_set,omitempty"`
+}
+
 type Output struct {
 	Usage string `yaml:"usage,omitempty"`
 	Team  string `yaml:"team,omitempty"`
 
-	Pipeline   Pipeline    `yaml:"pipeline,omitempty"`
-	CF_Apps    []CF_App    `yaml:"cf_apps,omitempty"`
-	Katee_Apps []Katee_App `yaml:"katee_apps,omitempty"`
+	Pipeline            Pipeline             `yaml:"pipeline,omitempty"`
+	GCPWorkloadIdentity *GCPWorkloadIdentity `yaml:"gcp_workload_identity,omitempty"`
+	CF_Apps             []CF_App             `yaml:"cf_apps,omitempty"`
+	Katee_Apps          []Katee_App          `yaml:"katee_apps,omitempty"`
 }
 
 func explainPipeline(resp halfpipe.Response) (o Output) {
@@ -48,6 +55,10 @@ func explainPipeline(resp halfpipe.Response) (o Output) {
 		o.Pipeline = Pipeline{
 			Name:   resp.Manifest.Pipeline,
 			Filter: fmt.Sprintf(`.resources[] | select(.slug | test("^concourse_%s_%s_[0-9]+$"))`, resp.Manifest.Team, resp.Manifest.Pipeline),
+		}
+		o.GCPWorkloadIdentity = &GCPWorkloadIdentity{
+			PipelinePrincipal: config.GCPWIFConcoursePrincipal(resp.Manifest.Team, resp.Manifest.PipelineName()),
+			TeamPrincipalSet:  config.GCPWIFConcourseTeamPrincipalSet(resp.Manifest.Team),
 		}
 	}
 

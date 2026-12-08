@@ -45,7 +45,16 @@ func unsupportedTasks(tasks manifest.TaskList, man manifest.Manifest, taskListId
 		}
 
 		switch task := t.(type) {
+		case manifest.Run:
+			if task.GCPWIF {
+				appendError(ErrUnsupportedGCPWIF)
+			}
 		case manifest.DeployCF:
+			for j, pp := range task.PrePromote {
+				if r, ok := pp.(manifest.Run); ok && r.GCPWIF {
+					errors = append(errors, fmt.Errorf("%s.pre_promote[%v] %w", taskIdx, j, ErrUnsupportedGCPWIF))
+				}
+			}
 			if task.Rolling {
 				appendError(ErrUnsupportedRolling.AsWarning())
 			}
