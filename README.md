@@ -53,6 +53,18 @@ dependabot will raise PRs but these are just informational, we have to manually 
 mise run update-actions
 ```
 
+### Testing changes to rendered actions
+
+To try a branch of an action (e.g. `ee-action-docker-push`) in a real workflow, render with
+`HALFPIPE_ACTION_OVERRIDE` (comma-separated `owner/repo@ref`):
+
+```bash
+HALFPIPE_ACTION_OVERRIDE=springernature/ee-action-docker-push@my-branch halfpipe
+```
+
+The workflow gets a "do not merge" header and no `update` job (it would revert the override).
+Non-`springernature/` actions must be SHA-pinned on ee-runner.
+
 # Releasing
 
 Releasing is triggered by manually [bumping the version (major, minor or patch) in Concourse](https://concourse.halfpipe.io/teams/engineering-enablement/pipelines/halfpipe-cli). Binaries are built for different platforms and published to artifactory. The halfpipe cli checks artifactory for a newer release and updates itself. A [GitHub release](https://github.com/springernature/halfpipe/releases) is also created.
