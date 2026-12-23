@@ -26,10 +26,16 @@ type Actions struct {
 	gitURI           string
 	workingDir       string
 	halfpipeFilePath string
+	actionOverrides  ActionOverrides
 }
 
 func NewActions(gitURI string, halfpipeFilePath string) Actions {
 	return Actions{gitURI: gitURI, halfpipeFilePath: halfpipeFilePath}
+}
+
+func (a Actions) WithActionOverrides(overrides ActionOverrides) Actions {
+	a.actionOverrides = overrides
+	return a
 }
 
 func (a Actions) PlatformURL(man manifest.Manifest) string {
@@ -62,7 +68,18 @@ func (a Actions) Render(man manifest.Manifest) (string, error) {
 
 		w.Jobs = a.jobs(man.Tasks, man, nil)
 	}
-	return w.asYAML()
+
+	jobs, err := a.actionOverrides.apply(w.Jobs)
+	if err != nil {
+		return "", err
+	}
+	w.Jobs = jobs
+
+	workflow, err := w.asYAML()
+	if err != nil {
+		return "", err
+	}
+	return a.actionOverrides.header() + workflow, nil
 }
 
 type parentTask struct {
