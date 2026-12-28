@@ -13,6 +13,7 @@ permissions:
   actions: read
   security-events: write
   packages: read
+  id-token: write
 env:
   ARTIFACTORY_PASSWORD: ${{ secrets.EE_ARTIFACTORY_PASSWORD }}
   ARTIFACTORY_URL: ${{ secrets.EE_ARTIFACTORY_URL }}
@@ -363,9 +364,10 @@ jobs:
       uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
       with:
         exportEnv: false
-        method: approle
-        roleId: ${{ secrets.VAULT_ROLE_ID }}
-        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        jwtGithubAudience: ${{ secrets.EE_VAULT_AUDIENCE }}
+        method: jwt
+        path: github-actions
+        role: team
         secrets: |
           /springernature/data/halfpipe-team/another secret | springernature_data_halfpipe-team_another_secret ;
           /springernature/data/halfpipe-team/platform/cloudfoundry api-snpaas | springernature_data_halfpipe-team_platform_cloudfoundry_api-snpaas ;
@@ -504,9 +506,10 @@ jobs:
       uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
       with:
         exportEnv: false
-        method: approle
-        roleId: ${{ secrets.VAULT_ROLE_ID }}
-        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        jwtGithubAudience: ${{ secrets.EE_VAULT_AUDIENCE }}
+        method: jwt
+        path: github-actions
+        role: team
         secrets: |
           /springernature/data/halfpipe-team/platform/cloudfoundry api-snpaas | springernature_data_halfpipe-team_platform_cloudfoundry_api-snpaas ;
           /springernature/data/halfpipe-team/platform/cloudfoundry org-snpaas | springernature_data_halfpipe-team_platform_cloudfoundry_org-snpaas ;

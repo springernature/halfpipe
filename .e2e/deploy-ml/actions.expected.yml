@@ -10,6 +10,7 @@ permissions:
   actions: read
   security-events: write
   packages: read
+  id-token: write
 env:
   ARTIFACTORY_PASSWORD: ${{ secrets.EE_ARTIFACTORY_PASSWORD }}
   ARTIFACTORY_URL: ${{ secrets.EE_ARTIFACTORY_URL }}
@@ -132,9 +133,10 @@ jobs:
       uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
       with:
         exportEnv: false
-        method: approle
-        roleId: ${{ secrets.VAULT_ROLE_ID }}
-        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        jwtGithubAudience: ${{ secrets.EE_VAULT_AUDIENCE }}
+        method: jwt
+        path: github-actions
+        role: team
         secrets: |
           /springernature/data/shared/halfpipe-ml-deploy password | springernature_data_shared_halfpipe-ml-deploy_password ;
           /springernature/data/shared/halfpipe-ml-deploy username | springernature_data_shared_halfpipe-ml-deploy_username ;
@@ -191,9 +193,10 @@ jobs:
       uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
       with:
         exportEnv: false
-        method: approle
-        roleId: ${{ secrets.VAULT_ROLE_ID }}
-        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        jwtGithubAudience: ${{ secrets.EE_VAULT_AUDIENCE }}
+        method: jwt
+        path: github-actions
+        role: team
         secrets: |
           /springernature/data/shared/artifactory password | springernature_data_shared_artifactory_password ;
           /springernature/data/shared/artifactory username | springernature_data_shared_artifactory_username ;

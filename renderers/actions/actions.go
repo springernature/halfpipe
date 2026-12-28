@@ -61,8 +61,26 @@ func (a Actions) Render(man manifest.Manifest) (string, error) {
 		}
 
 		w.Jobs = a.jobs(man.Tasks, man, nil)
+		if hasVaultSecrets(w.Jobs) {
+			w.Permissions.IDToken = "write"
+		}
 	}
 	return w.asYAML()
+}
+
+func hasVaultSecrets(jobs Jobs) bool {
+	for _, item := range jobs {
+		job, ok := item.Value.(Job)
+		if !ok {
+			continue
+		}
+		for _, step := range job.Steps {
+			if step.Uses == ExternalActions.Vault.Ref {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 type parentTask struct {

@@ -5,7 +5,7 @@ const HalfpipeBotName = "halfpipe-bot"
 var GitHubSecrets = struct {
 	ArtifactoryUsername, ArtifactoryPassword, ArtifactoryURL,
 	HalfpipeBotClientID, HalfpipeBotPrivateKey,
-	SlackToken, VaultAddr, VaultRoleID, VaultSecretID string
+	SlackToken, VaultAddr, VaultAudience string
 }{
 	ArtifactoryUsername:   "${{ secrets.EE_ARTIFACTORY_USERNAME }}",
 	ArtifactoryPassword:   "${{ secrets.EE_ARTIFACTORY_PASSWORD }}",
@@ -14,6 +14,5 @@ var GitHubSecrets = struct {
 	HalfpipeBotPrivateKey: "${{ secrets.EE_HALFPIPE_BOT_PRIVATE_KEY }}",
 	SlackToken:            "${{ secrets.EE_SLACK_TOKEN }}",
 	VaultAddr:             "${{ secrets.EE_VAULT_ADDR }}",
-	VaultRoleID:           "${{ secrets.VAULT_ROLE_ID }}",
-	VaultSecretID:         "${{ secrets.VAULT_SECRET_ID }}",
+	VaultAudience:         "${{ secrets.EE_VAULT_AUDIENCE }}",
 }

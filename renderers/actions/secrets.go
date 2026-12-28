@@ -45,12 +45,13 @@ func fetchSecrets(secrets []*secrets.Secret) Step {
 		ID:   "secrets",
 		Uses: ExternalActions.Vault.Ref,
 		With: With{
-			"url":       config.GitHubSecrets.VaultAddr,
-			"method":    "approle",
-			"roleId":    config.GitHubSecrets.VaultRoleID,
-			"secretId":  config.GitHubSecrets.VaultSecretID,
-			"exportEnv": false,
-			"secrets":   secretsToActionsSecret(secrets),
+			"url":               config.GitHubSecrets.VaultAddr,
+			"method":            "jwt",
+			"path":              "github-actions",
+			"role":              "team",
+			"jwtGithubAudience": config.GitHubSecrets.VaultAudience,
+			"exportEnv":         false,
+			"secrets":           secretsToActionsSecret(secrets),
 		},
 	}
 }

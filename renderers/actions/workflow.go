@@ -24,6 +24,7 @@ type Permissions struct {
 	Actions        string `yaml:"actions,omitempty"`
 	SecurityEvents string `yaml:"security-events,omitempty"`
 	Packages       string `yaml:"packages,omitempty"`
+	IDToken        string `yaml:"id-token,omitempty"`
 }
 
 type On struct {

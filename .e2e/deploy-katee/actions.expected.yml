@@ -13,6 +13,7 @@ permissions:
   actions: read
   security-events: write
   packages: read
+  id-token: write
 env:
   ARTIFACTORY_PASSWORD: ${{ secrets.EE_ARTIFACTORY_PASSWORD }}
   ARTIFACTORY_URL: ${{ secrets.EE_ARTIFACTORY_URL }}
@@ -150,9 +151,10 @@ jobs:
       uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
       with:
         exportEnv: false
-        method: approle
-        roleId: ${{ secrets.VAULT_ROLE_ID }}
-        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        jwtGithubAudience: ${{ secrets.EE_VAULT_AUDIENCE }}
+        method: jwt
+        path: github-actions
+        role: team
         secrets: |
           /gcp/impersonated-account/halfpipe-team-katee-halfpipe-team/token token | gcp_impersonated-account_halfpipe-team-katee-halfpipe-team_token_token ;
           /springernature/data/halfpipe-team/another secret | springernature_data_halfpipe-team_another_secret ;
@@ -210,9 +212,10 @@ jobs:
       uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
       with:
         exportEnv: false
-        method: approle
-        roleId: ${{ secrets.VAULT_ROLE_ID }}
-        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        jwtGithubAudience: ${{ secrets.EE_VAULT_AUDIENCE }}
+        method: jwt
+        path: github-actions
+        role: team
         secrets: |
           /gcp/impersonated-account/halfpipe-team-katee-different-namespace/token token | gcp_impersonated-account_halfpipe-team-katee-different-namespace_token_token ;
           /springernature/data/halfpipe-team/another secret | springernature_data_halfpipe-team_another_secret ;
@@ -268,9 +271,10 @@ jobs:
       uses: hashicorp/vault-action@892a26828f195e65540a40b4768ae4571f51ebfc # v4.0.0
       with:
         exportEnv: false
-        method: approle
-        roleId: ${{ secrets.VAULT_ROLE_ID }}
-        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        jwtGithubAudience: ${{ secrets.EE_VAULT_AUDIENCE }}
+        method: jwt
+        path: github-actions
+        role: team
         secrets: |
           /gcp/impersonated-account/halfpipe-team-katee-dev-namespace-dev/token token | gcp_impersonated-account_halfpipe-team-katee-dev-namespace-dev_token_token ;
           /springernature/data/halfpipe-team/another secret | springernature_data_halfpipe-team_another_secret ;
