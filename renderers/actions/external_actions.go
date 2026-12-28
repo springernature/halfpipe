@@ -28,7 +28,7 @@ var ExternalActions = struct {
 }{
 	Buildpack:            ExternalAction{Ref: "springernature/ee-action-buildpack@v1"},
 	Checkout:             ExternalAction{Ref: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", Version: "v7.0.1"},
-	CreateGitHubAppToken: ExternalAction{Ref: "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc", Version: "v3.4.0"},
+	CreateGitHubAppToken: ExternalAction{Ref: "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e", Version: "v3.5.0"},
 	DeployCF:             ExternalAction{Ref: "springernature/ee-action-deploy-cf@v1"},
 	DeployKatee:          ExternalAction{Ref: "springernature/halfpipe-deploy-katee-resource@v1"},
 	DockerLogin:          ExternalAction{Ref: "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550", Version: "v4.8.0"},
