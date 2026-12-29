@@ -169,9 +169,18 @@ func getManifestAndController(halfpipeFilenameOptions []string, renderer halfpip
 
 	man.OpsLevel = manifest.ParseOpsLevel(fs, currentDir, projectData.GitRootPath)
 
+	man, actionOverrides, err := actionOverridesFromEnv(man, os.Getenv)
+	if err != nil {
+		printErr(err)
+		os.Exit(1)
+	}
+	for _, warning := range actionOverrides.Warnings() {
+		fmt.Fprintln(os.Stderr, "WARNING: "+warning)
+	}
+
 	if renderer == nil {
 		if man.Platform.IsActions() {
-			renderer = actions.NewActions(projectData.GitURI, projectData.HalfpipeFilePath)
+			renderer = actions.NewActions(projectData.GitURI, projectData.HalfpipeFilePath).WithActionOverrides(actionOverrides)
 		} else {
 			renderer = concourse.NewPipeline(projectData.HalfpipeFilePath)
 		}
